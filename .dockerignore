@@ -1,0 +1,17 @@
+# Root context is used by mcp_server/Dockerfile (copies backend/ and mcp_server/ only).
+# Keep local secrets, VCS data, frontend build output and large or irrelevant folders out.
+.env
+.env.*
+!.env.example
+.git
+.github
+**/node_modules
+frontend/dist
+docs/screenshots
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/.venv
+**/venv

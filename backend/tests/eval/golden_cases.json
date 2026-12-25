@@ -1,0 +1,19 @@
+{
+  "entity_resolution": [
+    {"query": "Aurora Castings", "expected": "supplier:SUP-001"},
+    {"query": "Basalt Metal Works", "expected": "supplier:SUP-002"},
+    {"query": "Everline Semiconductors", "expected": "supplier:SUP-005"},
+    {"query": "Port Alpha", "expected": "port:PORT-ALPHA"},
+    {"query": "Housing casting", "expected": "component:CMP-100"},
+    {"query": "Drive Unit", "expected": "product:PRD-DRV"},
+    {"query": "Plant Harbor", "expected": "facility:FAC-HARBOR"},
+    {"query": "Pump Assembly", "expected": "product:PRD-PMP"}
+  ],
+  "impact": [
+    {"origin": "supplier:SUP-001", "products": ["PRD-DRV"], "orders": ["PO-5001"]},
+    {"origin": "port:PORT-ALPHA", "products": ["PRD-CTL", "PRD-DRV"], "orders": ["PO-5001", "PO-5002"]},
+    {"origin": "supplier:SUP-004", "products": ["PRD-PMP"], "orders": ["PO-5003"]},
+    {"origin": "facility:FAC-HARBOR", "products": ["PRD-PMP"], "orders": ["PO-5003"]},
+    {"origin": "supplier:SUP-005", "products": ["PRD-CTL"], "orders": ["PO-5002"]}
+  ]
+}

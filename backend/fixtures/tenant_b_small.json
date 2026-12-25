@@ -1,0 +1,17 @@
+{
+  "tenant_slug": "globex-logistics",
+  "tenant_name": "Globex Logistics (synthetic)",
+  "source_name": "synthetic-logistics-extract-2026-12",
+  "valid_from": "2026-01-01T00:00:00+00:00",
+  "nodes": [
+    {"key": "SUP-G01", "kind": "supplier", "name": "Globex Packaging Co", "attributes": {"region": "NA", "capacity_units_per_week": 800, "lead_time_days": 6, "unit_price_minor": 120, "currency": "USD"}},
+    {"key": "CMP-G01", "kind": "component", "name": "Carton blank", "attributes": {"on_hand_units": 4000, "daily_demand_units": 200}},
+    {"key": "PRD-G01", "kind": "product", "name": "Pallet kit", "attributes": {}},
+    {"key": "PO-G01", "kind": "purchase_order", "name": "Globex PO 1", "attributes": {"value_minor": 50000, "currency": "USD", "quantity": 100}}
+  ],
+  "edges": [
+    {"source": "supplier:SUP-G01", "target": "component:CMP-G01", "type": "SUPPLIES", "status": "confirmed", "confidence": 0.96},
+    {"source": "component:CMP-G01", "target": "product:PRD-G01", "type": "USED_IN", "status": "confirmed", "confidence": 0.98},
+    {"source": "product:PRD-G01", "target": "purchase_order:PO-G01", "type": "FULFILLS", "status": "confirmed", "confidence": 0.99}
+  ]
+}

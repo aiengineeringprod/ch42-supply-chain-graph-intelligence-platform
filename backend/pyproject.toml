@@ -1,0 +1,43 @@
+[project]
+name = "scgip-backend"
+version = "0.1.0"
+description = "Supply Chain Graph Intelligence Platform API, agents, workflows and ingestion (Chapter 42)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.136,<1",
+  "uvicorn[standard]>=0.32,<0.35",
+  "pydantic>=2.9,<3",
+  "sqlalchemy[asyncio]>=2.0.36,<2.1",
+  "asyncpg>=0.30,<0.31",
+  "alembic>=1.14,<2",
+  "pgvector>=0.3.6,<0.5",
+  "pyjwt>=2.9,<3",
+  "httpx>=0.27,<0.29",
+  "langchain-core>=1.2.22,<2",
+  "langchain-text-splitters>=1.1.2,<2",
+  "langgraph>=1.0.10,<2",
+  "mcp>=1.2,<2",
+  "prometheus-client>=0.21,<0.22",
+  "opentelemetry-api>=1.29,<2",
+  "opentelemetry-sdk>=1.29,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.29,<2",
+  "redis>=5.2,<9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.0.3,<10", "pytest-asyncio>=1.1,<2", "ruff>=0.8,<1", "pip-audit>=2.7,<3"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = [
+  "integration: needs the real PostgreSQL+pgvector container",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
